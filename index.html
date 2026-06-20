@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rain Route Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Rain Route Lab home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>RAIN ROUTE <em>LAB</em></span>
+        </a>
+        <div class="status"><span class="status-dot"></span> LIVE PHYSICS MODEL</div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Weather meets motion</p>
+          <h1>Which route leaves you<br /><span>less rain-soaked?</span></h1>
+          <p class="intro">Send the same person through the same rain on foot and by bike. The model counts drops intercepted before the finish line.</p>
+        </div>
+        <div class="hero-stat">
+          <span>ROUTE DISTANCE</span>
+          <strong id="hero-distance">500 m</strong>
+          <small>fixed for both trips</small>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="control-panel" aria-label="Simulation controls">
+          <div class="panel-heading">
+            <p class="eyebrow">Conditions</p>
+            <h2>Set the storm</h2>
+          </div>
+
+          <label class="control">
+            <span><b>Route distance</b><output id="distance-output">500 m</output></span>
+            <input id="distance" type="range" min="100" max="2000" step="50" value="500" />
+          </label>
+          <label class="control">
+            <span><b>Rainfall intensity</b><output id="rain-output">8 mm/hr</output></span>
+            <input id="rain" type="range" min="1" max="30" step="1" value="8" />
+          </label>
+          <label class="control">
+            <span><b>Wind speed</b><output id="wind-output">0 km/h</output></span>
+            <input id="wind" type="range" min="-30" max="30" step="1" value="0" />
+          </label>
+          <p class="wind-note"><span>← Tailwind</span><span>Headwind →</span></p>
+          <label class="control">
+            <span><b>Walking speed</b><output id="walk-speed-output">5 km/h</output></span>
+            <input id="walk-speed" type="range" min="3" max="7" step="0.5" value="5" />
+          </label>
+          <label class="control">
+            <span><b>Cycling speed</b><output id="bike-speed-output">18 km/h</output></span>
+            <input id="bike-speed" type="range" min="10" max="35" step="1" value="18" />
+          </label>
+
+          <div class="divider"></div>
+          <p class="model-note">Assumes a 1.75 m person, 0.42 m² top exposure, 0.70 m² front exposure, and 2 mm raindrops.</p>
+          <button id="run-button" class="run-button"><span>Run comparison</span><span class="button-arrow">→</span></button>
+        </aside>
+
+        <section class="simulation-panel" aria-label="Rain simulation visualization">
+          <div class="scene-header">
+            <div><p class="eyebrow">Simulation</p><h2>Same storm. Same destination.</h2></div>
+            <div class="legend"><span><i class="drop-key"></i> Rain</span><span><i class="route-key"></i> Route</span></div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="rain-canvas" aria-label="Animated rain route comparison"></canvas>
+            <div class="route-label walk-label"><span>ON FOOT</span><strong id="walk-progress">0%</strong></div>
+            <div class="route-label bike-label"><span>BY BIKE</span><strong id="bike-progress">0%</strong></div>
+            <div class="finish-line">FINISH</div>
+          </div>
+          <div class="timeline"><span>START</span><div><i id="walk-timeline"></i><i id="bike-timeline"></i></div><span id="distance-timeline">500 METRES</span></div>
+        </section>
+      </section>
+
+      <section class="results-section">
+        <div class="results-heading">
+          <div><p class="eyebrow">Results</p><h2>Drop count at the finish</h2></div>
+          <p id="result-summary">Run the simulation to compare both trips.</p>
+        </div>
+        <div class="result-cards">
+          <article class="result-card walk-card">
+            <div class="result-card-top"><span class="mode-icon walker">♙</span><span class="mode-name">WALKING</span><span class="time" id="walk-time">6:00</span></div>
+            <strong id="walk-drops">—</strong><span class="drop-unit">estimated drops collected</span>
+            <div class="exposure"><span>top <b id="walk-top">—</b></span><span>front <b id="walk-front">—</b></span></div>
+          </article>
+          <article class="result-card bike-card">
+            <div class="winner-pill" id="winner-pill">FASTER ROUTE</div>
+            <div class="result-card-top"><span class="mode-icon cyclist">◉</span><span class="mode-name">CYCLING</span><span class="time" id="bike-time">1:40</span></div>
+            <strong id="bike-drops">—</strong><span class="drop-unit">estimated drops collected</span>
+            <div class="exposure"><span>top <b id="bike-top">—</b></span><span>front <b id="bike-front">—</b></span></div>
+          </article>
+        </div>
+        <p class="method"><b>How it works:</b> drop volume converts rainfall into airborne drop density. The model adds rain crossing the top surface and rain crossing the front/back surface relative to each traveler.</p>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
